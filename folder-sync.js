@@ -648,42 +648,21 @@
           setModalStatus(true, `✅ Loaded data from "${picked.name}".`);
           if (!res.reloading) toast(`✅ Connected & loaded "${picked.name}".`);
         } else {
-          // Brand-new empty folder: remove boilerplate if untouched, or confirm if user made edits
-          const edited = hasUserEdits();
-          if (edited) {
-            const saveCurrent = window.confirm(
-              `No "${DATA_FILENAME}" found in "${picked.name}".\n\n` +
-              'OK = Save your current websites & settings into this new folder\n' +
-              'Cancel = Cancel connecting (nothing will be changed)'
-            );
-            if (!saveCurrent) {
-              setModalStatus(false, 'Canceled. New folder was left empty.');
-              return;
-            }
-          }
-
+          // No data file yet: create it with the current boilerplate (or edits) and keep them on screen
           clearTimeout(saveTimer);
           saveTimer = null;
           pendingWrite = false;
 
-          const ts = edited ? (getLocalUpdatedAt() || Date.now()) : Date.now();
-          const payload = edited ? buildPayload(ts) : buildEmptyPayload(ts);
-          await writeFolderData(picked, payload);
+          const ts = getLocalUpdatedAt() || Date.now();
+          await writeFolderData(picked, buildPayload(ts));
           setLocalUpdatedAt(ts);
           await setStoredHandle(picked);
           dirHandle = picked;
           permissionState = 'granted';
           bannerDismissed = false;
           updateStatusUI();
-
-          if (!edited) {
-            const res = applyLoadedData(payload);
-            setModalStatus(true, `✅ Connected empty folder "${picked.name}". Boilerplate removed.`);
-            if (!res.reloading) toast('✅ New folder connected — use + → New category to add your own.');
-          } else {
-            setModalStatus(true, `✅ Connected & saved ${DATA_FILENAME} in "${picked.name}".`);
-            toast(`✅ Data folder connected: ${picked.name}`);
-          }
+          setModalStatus(true, `✅ Created ${DATA_FILENAME} in "${picked.name}".`);
+          toast(`✅ Data folder connected: ${picked.name}`);
         }
       } catch (err) {
         if (err?.name === 'AbortError') return;
