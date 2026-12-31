@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Website Organizer",
+  "version": "1.0.0",
+  "description": "A customizable startpage and bookmark manager for your everyday websites.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": ["search"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
