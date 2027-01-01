@@ -71,7 +71,6 @@ Go to **`+` → Data Folder** to store your dashboard in a single `website-organ
 | --- | --- | --- |
 | **Chrome / Edge / Brave** | Yes | Full support including Data Folder Sync |
 | **Firefox** | Yes | Uses `browser.search.query`; use Backup/Restore (JSON) instead of Data Folder Sync. If signing/publishing, add the snippet below to `manifest.json` |
-| **Opera** | No | Blocks `chrome_url_overrides` for New Tab — use the website link instead |
 | **Safari** | No (without Xcode) | Use the website link instead |
 
 Optional snippet for signing/publishing on **Firefox** only (do not add for Chrome):
